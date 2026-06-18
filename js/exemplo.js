@@ -70,10 +70,10 @@ class BaseNumberExplorer {
 
     this.baseSelector = container.querySelector(".baseSelector");
     this.integerColumnSelector = container.querySelector(
-      ".integerColumnSelector"
+      ".integerColumnSelector",
     );
     this.decimalColumnSelector = container.querySelector(
-      ".decimalColumnSelector"
+      ".decimalColumnSelector",
     );
     this.abacusContainer = container.querySelector(".abacusContainer");
 
@@ -204,7 +204,7 @@ class BaseNumberExplorer {
       this.integerColumns,
       "inteiras e",
       this.decimalColumns,
-      "fracionárias."
+      "fracionárias.",
     );
 
     this.columns = [];
@@ -319,7 +319,7 @@ class BaseNumberExplorer {
 
       if (this.shouldShowTooltip(power)) {
         ball.addEventListener("mouseenter", (event) =>
-          this.showTooltip(event, ball, power)
+          this.showTooltip(event, ball, power),
         );
         ball.addEventListener("mouseleave", () => this.hideTooltip());
       }
@@ -378,7 +378,7 @@ class BaseNumberExplorer {
       const newColumn = this.createColumn(label, newPower);
       this.abacusContainer.insertBefore(
         newColumn,
-        this.abacusContainer.firstChild
+        this.abacusContainer.firstChild,
       );
       newColumn.classList.add("highlight");
       setTimeout(() => newColumn.classList.remove("highlight"), 4000);
@@ -588,7 +588,7 @@ class BaseNumberExplorer {
     });
 
     const detailedCalculationDiv = this.container.querySelector(
-      ".detailedCalculation"
+      ".detailedCalculation",
     );
     const polynomialTitle = this.container.querySelector(".polynomialTitle");
     if (total === 0) {
@@ -701,7 +701,7 @@ class BaseNumberExplorer {
 
     let valorRestante = resultado;
     const colunasOrdenadas = [...this.columns].sort(
-      (a, b) => b.power - a.power
+      (a, b) => b.power - a.power,
     );
 
     colunasOrdenadas.forEach(({ column, power }) => {
@@ -735,7 +735,7 @@ class BaseNumberExplorer {
 
     // Ordena todas as colunas por potência crescente
     const colunasOrdenadas = [...this.columns].sort(
-      (a, b) => b.power - a.power
+      (a, b) => b.power - a.power,
     );
 
     let intStr = "";
@@ -849,7 +849,7 @@ function validarMultiplicacaoComMaisAlgarismo() {
 
   if (casasBloco1 < casasBloco2) {
     alert(
-      "Para visualizar melhor a multiplicação, deixe o Bloco 1 com igual ou mais algarismos que o Bloco 2."
+      "Para visualizar melhor a multiplicação, deixe o Bloco 1 com igual ou mais algarismos que o Bloco 2.",
     );
     return false;
   }
@@ -869,17 +869,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const mensagemOperacao = document.getElementById("mensagemOperacao");
 
   bloco1 = new BaseNumberExplorer(
-    document.querySelector(".caixa-retangulo.bloco1")
+    document.querySelector(".caixa-retangulo.bloco1"),
   );
   bloco2 = new BaseNumberExplorer(
-    document.querySelector(".caixa-retangulo.bloco2")
+    document.querySelector(".caixa-retangulo.bloco2"),
   );
   bloco2.abacusContainer.addEventListener("click", () => {
     validarSubtraendoMenorOuIgual();
   });
 
   blocoResultado = new BaseNumberExplorer(
-    document.querySelector(".caixa-retangulo.bloco-resultado")
+    document.querySelector(".caixa-retangulo.bloco-resultado"),
   );
   const botaoLimparRepresentacao = blocoResultado.resetButton;
   if (botaoLimparRepresentacao) {
@@ -914,7 +914,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const spanDecimal =
         blocoResultado.container.querySelector(".resultDisplay");
       const spanPoli = blocoResultado.container.querySelector(
-        ".detailedCalculation"
+        ".detailedCalculation",
       );
       const tituloPoli =
         blocoResultado.container.querySelector(".polynomialTitle");
@@ -941,7 +941,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const spanDecimalFinal =
         blocoFinal.container.querySelector(".resultDisplay");
       const spanPoliFinal = blocoFinal.container.querySelector(
-        ".detailedCalculation"
+        ".detailedCalculation",
       );
       const tituloPoliFinal =
         blocoFinal.container.querySelector(".polynomialTitle");
@@ -956,7 +956,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   blocoFinal = new BaseNumberExplorer(
-    document.querySelector(".caixa-retangulo.bloco-final")
+    document.querySelector(".caixa-retangulo.bloco-final"),
   );
 
   const botaoFinal = document.getElementById("botaoExecutarFinal");
@@ -968,7 +968,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const valoresIniciais = calcularTotaisProdutoParcial();
         if (valoresIniciais.length === 0) {
           alert(
-            "É necessário executar a animação do produto parcial primeiro!"
+            "É necessário executar a animação do produto parcial primeiro!",
           );
           return;
         }
@@ -1006,7 +1006,7 @@ document.addEventListener("DOMContentLoaded", () => {
               colunaDestino,
               total,
               blocoFinal,
-              power
+              power,
             );
           }
         });
@@ -1035,13 +1035,17 @@ document.addEventListener("DOMContentLoaded", () => {
         // 2. Calcula o resultado decimal real
         const resultadoDecimal = valor1 / valor2;
 
-        // 3. Pega as configurações do Bloco Final (como o aluno quer ver o resultado)
-        const baseFinal = parseInt(blocoFinal.baseSelector.value);
+        // 3. Usa a mesma base escolhida na operação
+        blocoFinal.baseSelector.value = bloco1.baseSelector.value;
+
+        const baseFinal = parseInt(bloco1.baseSelector.value);
         const intColsFinal = parseInt(blocoFinal.integerColumnSelector.value);
-        //  CORREÇÃO: Garante que o Bloco Final tenha casas fracionárias para mostrar
+
+        // CORREÇÃO: Garante que o Bloco Final tenha casas fracionárias para mostrar
         let fracColsFinal = parseInt(blocoFinal.decimalColumnSelector.value);
+
         if (fracColsFinal === 0 && resultadoDecimal % 1 !== 0) {
-          fracColsFinal = 4; // Define 4 casas decimais por padrão se o resultado for fracionário
+          fracColsFinal = 4;
         }
 
         // 4. Chama a nova função de animação
@@ -1050,7 +1054,7 @@ document.addEventListener("DOMContentLoaded", () => {
           resultadoDecimal,
           baseFinal,
           intColsFinal,
-          fracColsFinal
+          fracColsFinal,
         );
         //  FIM DA NOVA LÓGICA
       } else {
@@ -1087,7 +1091,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   //  Aguarda as linhas do Produto Parcial aparecerem no DOM:
   const containerSoma = document.getElementById(
-    "containerMultiplicacaoSomaParcial"
+    "containerMultiplicacaoSomaParcial",
   );
   if (containerSoma) {
     const observer = new MutationObserver((mutations, obs) => {
@@ -1118,7 +1122,7 @@ selectOperacao.addEventListener("change", () => {
       // Procura por qualquer coluna (power < 0) que tenha bolinhas (length > 0)
       const temFracao = bloco.columns.some(
         (col) =>
-          col.power < 0 && col.column.querySelectorAll(".ball").length > 0
+          col.power < 0 && col.column.querySelectorAll(".ball").length > 0,
       );
       if (temFracao) {
         fracaoRemovida = true;
@@ -1158,7 +1162,7 @@ selectOperacao.addEventListener("change", () => {
     // antes dela terminar de redesenhar.
     setTimeout(() => {
       alert(
-        "Aviso: A animação da Divisão funciona apenas com números inteiros. As partes fracionárias foram removidas."
+        "Aviso: A animação da Divisão funciona apenas com números inteiros. As partes fracionárias foram removidas.",
       );
     }, 100);
   }
@@ -1172,7 +1176,7 @@ document
 
     //  NOVA LINHA - Pega o elemento do título
     const tituloVisual = document.getElementById(
-      "titulo-bloco-visual-operacao"
+      "titulo-bloco-visual-operacao",
     );
 
     //  NOVA LINHA - Define o texto do título com base na operação
@@ -1204,7 +1208,7 @@ document
 
       if (valor1 < valor2) {
         alert(
-          "O número do Bloco 1 (dividendo) deve ser maior ou igual ao do Bloco 2 (divisor)."
+          "O número do Bloco 1 (dividendo) deve ser maior ou igual ao do Bloco 2 (divisor).",
         );
         return;
       } //  Chama o "Roteador" da Divisão
@@ -1221,7 +1225,7 @@ document
       document.body.classList.add("modo-subtracao");
       console.log(
         "🔁 Classe modo-subtracao ativa:",
-        document.body.classList.contains("modo-subtracao")
+        document.body.classList.contains("modo-subtracao"),
       );
     }
 
@@ -1256,7 +1260,7 @@ document
 
         const casasInt = Math.max(
           1,
-          Math.floor(Math.log(Math.abs(resultado)) / Math.log(base)) + 1
+          Math.floor(Math.log(Math.abs(resultado)) / Math.log(base)) + 1,
         );
 
         blocoResultado.setResultado(arredondado, base, casasInt, casasFrac);
@@ -1622,14 +1626,14 @@ async function executarAnimacaoDivisaoLiteral(dividendo, divisor) {
   const casasFrac = Math.max(
     parseInt(bloco1.decimalColumnSelector.value || "0"),
     parseInt(bloco2.decimalColumnSelector.value || "0"),
-    2
+    2,
   );
 
   const fator = Math.pow(base, casasFrac);
   const resultado = quociente;
   const casasInt = Math.max(
     1,
-    Math.floor(Math.log(Math.max(1, Math.abs(resultado))) / Math.log(base)) + 1
+    Math.floor(Math.log(Math.max(1, Math.abs(resultado))) / Math.log(base)) + 1,
   );
 
   blocoResultado.setResultado(resultado, base, casasInt, 0);
@@ -1856,7 +1860,7 @@ async function executarAnimacaoDivisaoSimbolica(dividendo, divisor) {
   const resultado = quociente;
   const casasInt = Math.max(
     1,
-    Math.floor(Math.log(Math.max(1, Math.abs(resultado))) / Math.log(base)) + 1
+    Math.floor(Math.log(Math.max(1, Math.abs(resultado))) / Math.log(base)) + 1,
   );
   blocoResultado.setResultado(resultado, base, casasInt, 0);
 }
@@ -1985,7 +1989,7 @@ function aplicarOperacao() {
 
   const casasInt = Math.max(
     1,
-    Math.floor(Math.log(Math.abs(resultado)) / Math.log(base)) + 1
+    Math.floor(Math.log(Math.abs(resultado)) / Math.log(base)) + 1,
   );
 }
 
@@ -2010,7 +2014,7 @@ function mostrarSubtracaoEmpilhada() {
     new Set([
       ...colunasMinuendo.map((c) => c.power),
       ...colunasSubtraendo.map((c) => c.power),
-    ])
+    ]),
   ).sort((a, b) => b - a); // ordem decrescente
 
   const hasFrac = todasPotencias.some((p) => p < 0);
@@ -2074,11 +2078,11 @@ function mostrarSubtracaoEmpilhada() {
 
 async function animarAdicaoEducativa() {
   const containerResultado = document.querySelector(
-    ".bloco-resultado .abacusContainer"
+    ".bloco-resultado .abacusContainer",
   );
 
   const colunasResultado = Array.from(
-    containerResultado.querySelectorAll(".column")
+    containerResultado.querySelectorAll(".column"),
   );
 
   const colunasOrdenadas = [...colunasResultado].sort((a, b) => {
@@ -2157,15 +2161,15 @@ function animarBolinhas() {
 
 async function animarBlocoFinalComoCopia() {
   const containerOrigem = document.querySelector(
-    ".bloco-resultado .abacusContainer"
+    ".bloco-resultado .abacusContainer",
   );
   const containerDestino = document.querySelector(
-    ".bloco-final .abacusContainer"
+    ".bloco-final .abacusContainer",
   );
 
   const colunasOrigem = Array.from(containerOrigem.querySelectorAll(".column"));
   const colunasDestino = Array.from(
-    containerDestino.querySelectorAll(".column")
+    containerDestino.querySelectorAll(".column"),
   );
 
   // 🧹 Limpa bolinhas atuais no bloco final
@@ -2176,7 +2180,7 @@ async function animarBlocoFinalComoCopia() {
   for (const colunaOrigem of colunasOrigem) {
     const pot = parseFloat(colunaOrigem.dataset.power);
     const destino = colunasDestino.find(
-      (c) => parseFloat(c.dataset.power) === pot
+      (c) => parseFloat(c.dataset.power) === pot,
     );
     if (!destino) continue;
 
@@ -2210,10 +2214,10 @@ async function animarBlocoFinalComoCopia() {
 async function decomporAte(base, origemPot, destinoPot) {
   for (let pot = origemPot; pot > destinoPot; pot--) {
     const colunaOrigem = document.querySelector(
-      `#abacoMinuendo .column-visual[data-power="${pot}"]`
+      `#abacoMinuendo .column-visual[data-power="${pot}"]`,
     );
     const colunaDestino = document.querySelector(
-      `#abacoMinuendo .column-visual[data-power="${pot - 1}"]`
+      `#abacoMinuendo .column-visual[data-power="${pot - 1}"]`,
     );
 
     if (!colunaOrigem || !colunaDestino) continue;
@@ -2290,10 +2294,10 @@ async function executarSubtracaoComEmprestimo() {
     const pot = potencias[i];
 
     const colunaM = abacoMinuendo.querySelector(
-      `.column-visual[data-power="${pot}"]`
+      `.column-visual[data-power="${pot}"]`,
     );
     const colunaS = abacoSubtraendo.querySelector(
-      `.column-visual[data-power="${pot}"]`
+      `.column-visual[data-power="${pot}"]`,
     );
     let bolasM = colunaM?.querySelectorAll(".ball") || [];
     let bolasS = colunaS?.querySelectorAll(".ball") || [];
@@ -2304,7 +2308,7 @@ async function executarSubtracaoComEmprestimo() {
 
       while (origemPot <= Math.max(...potencias)) {
         const colunaOrigem = abacoMinuendo.querySelector(
-          `.column-visual[data-power="${origemPot}"]`
+          `.column-visual[data-power="${origemPot}"]`,
         );
         const bolasOrigem = colunaOrigem?.querySelectorAll(".ball") || [];
 
@@ -2355,11 +2359,11 @@ async function executarAnimacaoVaiUm(bloco) {
         // Criar nova coluna se não existir
         const novaColuna = bloco.createColumn(
           bloco.formatLabel(power + 1),
-          power + 1
+          power + 1,
         );
         bloco.abacusContainer.insertBefore(
           novaColuna,
-          bloco.abacusContainer.firstChild
+          bloco.abacusContainer.firstChild,
         );
         bloco.columns.unshift({ column: novaColuna, power: power + 1 });
         colunaEsquerda = { column: novaColuna, power: power + 1 };
@@ -2408,11 +2412,11 @@ async function executarAnimacaoVaiUmVisual(bloco) {
       if (!destino) {
         const novaColuna = bloco.createColumn(
           bloco.formatLabel(power + 1),
-          power + 1
+          power + 1,
         );
         bloco.abacusContainer.insertBefore(
           novaColuna,
-          bloco.abacusContainer.firstChild
+          bloco.abacusContainer.firstChild,
         );
         destino = { column: novaColuna, power: power + 1 };
         bloco.columns.unshift(destino);
@@ -2471,7 +2475,7 @@ async function copiarEstadoParaBlocoFinal(blocoOrigem, blocoDestino) {
   for (const { column: colOrigem, power } of blocoOrigem.columns) {
     const bolinhas = colOrigem.querySelectorAll(".ball");
     const colDestino = blocoDestino.columns.find(
-      (c) => c.power === power
+      (c) => c.power === power,
     )?.column;
 
     if (colDestino) {
@@ -2513,7 +2517,7 @@ async function animarResultadoDecimalNoBlocoFinal(
   valorDecimal,
   base,
   intCols,
-  fracCols
+  fracCols,
 ) {
   // 1. Configura o bloco de destino com os parâmetros corretos
   blocoDestino.baseSelector.value = base;
@@ -2528,7 +2532,7 @@ async function animarResultadoDecimalNoBlocoFinal(
 
   // Pega todas as colunas (inteiras e fracionárias) ordenadas
   const colunasOrdenadas = [...blocoDestino.columns].sort(
-    (a, b) => b.power - a.power // Da maior potência para a menor
+    (a, b) => b.power - a.power, // Da maior potência para a menor
   );
 
   // 3. Anima bolinha por bolinha
@@ -2678,7 +2682,7 @@ function mostrarSetaCurvaVisual(colunaOrigem, colunaDestino) {
 
 function prepararVisualSubtracaoEmpilhada() {
   const colunas = document.querySelectorAll(
-    "#blocoSubtracaoVisual .column-visual"
+    "#blocoSubtracaoVisual .column-visual",
   );
 
   colunas.forEach((coluna) => {
@@ -2695,7 +2699,7 @@ function prepararVisualSubtracaoEmpilhada() {
 }
 function limparVisualSubtracaoEmpilhada() {
   const colunas = document.querySelectorAll(
-    "#blocoSubtracaoVisual .column-visual.subtracao"
+    "#blocoSubtracaoVisual .column-visual.subtracao",
   );
 
   colunas.forEach((coluna) => {
@@ -2738,10 +2742,10 @@ function limparTodasAnimacoesVisuais() {
 
   // 2. Limpa Multiplicação E Divisão (ambos usam o mesmo container)
   const blocoMultiplicacao = document.getElementById(
-    "blocoMultiplicacaoVisual"
+    "blocoMultiplicacaoVisual",
   );
   const containerMultiplicacao = document.getElementById(
-    "containerMultiplicacaoVisual"
+    "containerMultiplicacaoVisual",
   );
 
   if (blocoMultiplicacao) {
@@ -2757,10 +2761,10 @@ function limparTodasAnimacoesVisuais() {
 
   // 3. Limpa Produto Parcial (Soma da Multiplicação)
   const blocoSomaParcial = document.getElementById(
-    "blocoMultiplicacaoSomaParcial"
+    "blocoMultiplicacaoSomaParcial",
   );
   const containerSomaParcial = document.getElementById(
-    "containerMultiplicacaoSomaParcial"
+    "containerMultiplicacaoSomaParcial",
   );
 
   if (blocoSomaParcial) {
@@ -2783,7 +2787,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.body.classList.remove(
       "modo-subtracao",
       "modo-multiplicacao",
-      "modo-divisao"
+      "modo-divisao",
     );
 
     if (operacao === "subtracao") {
@@ -2805,14 +2809,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 function prepararColunasDiferencaComVirgula() {
   const abacoMinuendo = document.querySelectorAll(
-    "#abacoMinuendo .column-visual"
+    "#abacoMinuendo .column-visual",
   );
   const abacoDiferenca = document.getElementById("abacoDiferenca");
 
   abacoDiferenca.innerHTML = "";
 
   const potencias = Array.from(abacoMinuendo).map((col) =>
-    parseFloat(col.dataset.power)
+    parseFloat(col.dataset.power),
   );
   const temVirgula = potencias.some((p) => p < 0);
   const indexUltimaInteira = potencias.findIndex((p) => p < 0);
@@ -2835,13 +2839,13 @@ function prepararColunasDiferencaComVirgula() {
 
 async function animarDiferencaColunaPorColuna() {
   const colunasMinuendo = document.querySelectorAll(
-    "#abacoMinuendo .column-visual"
+    "#abacoMinuendo .column-visual",
   );
   const colunasSubtraendo = document.querySelectorAll(
-    "#abacoSubtraendo .column-visual"
+    "#abacoSubtraendo .column-visual",
   );
   const colunasDiferenca = document.querySelectorAll(
-    "#abacoDiferenca .column-visual"
+    "#abacoDiferenca .column-visual",
   );
 
   const total = colunasMinuendo.length;
@@ -2854,10 +2858,10 @@ async function animarDiferencaColunaPorColuna() {
     if (!colMin || !colSub || !colDif) continue;
 
     const bolasMin = Array.from(
-      colMin.querySelectorAll(".ball, .meia-bolinha")
+      colMin.querySelectorAll(".ball, .meia-bolinha"),
     );
     const bolasSub = Array.from(
-      colSub.querySelectorAll(".ball, .meia-bolinha")
+      colSub.querySelectorAll(".ball, .meia-bolinha"),
     );
 
     //  Destacar as 3 colunas
@@ -2903,8 +2907,8 @@ async function animarDiferencaColunaPorColuna() {
     //  Sobra no minuendo → vai para o resultado
     const restantes = Array.from(
       colMin.querySelectorAll(
-        ".ball:not(.cancelada), .meia-bolinha:not(.cancelada)"
-      )
+        ".ball:not(.cancelada), .meia-bolinha:not(.cancelada)",
+      ),
     );
 
     const power = colMin.dataset.power;
@@ -2990,11 +2994,11 @@ async function agruparBolinhasParaAdicao() {
   // Determina o número de colunas necessárias (pega o máximo entre os dois blocos)
   const intCols = Math.max(
     parseInt(bloco1.integerColumnSelector.value),
-    parseInt(bloco2.integerColumnSelector.value)
+    parseInt(bloco2.integerColumnSelector.value),
   );
   const fracCols = Math.max(
     parseInt(bloco1.decimalColumnSelector.value),
-    parseInt(bloco2.decimalColumnSelector.value)
+    parseInt(bloco2.decimalColumnSelector.value),
   );
 
   blocoResultado.integerColumnSelector.value = intCols;
@@ -3012,7 +3016,7 @@ async function agruparBolinhasParaAdicao() {
     for (const { column: colunaFonte, power } of blocoFonte.columns) {
       const bolinhas = colunaFonte.querySelectorAll(".ball");
       const colunaDestino = blocoResultado.columns.find(
-        (c) => c.power === power
+        (c) => c.power === power,
       )?.column;
 
       if (colunaDestino && bolinhas.length > 0) {
@@ -3111,10 +3115,10 @@ async function mostrarMultiplicacaoVisualCompleta() {
   }
 
   const colunasMultiplicador = Array.from(mapaColunas.entries()).sort(
-    (a, b) => a[0] - b[0]
+    (a, b) => a[0] - b[0],
   );
   const colunasMultiplicando = [...bloco1.columns].sort(
-    (a, b) => b.power - a.power
+    (a, b) => b.power - a.power,
   );
 
   for (let index = 0; index < colunasMultiplicador.length; index++) {
@@ -3240,11 +3244,11 @@ async function mostrarMultiplicacaoVisualCompleta() {
 
 function calcularTotaisProdutoParcial() {
   const colunasResultado = document.querySelectorAll(
-    "#linhaResultadoFinal .column"
+    "#linhaResultadoFinal .column",
   );
   if (!colunasResultado.length) {
     console.warn(
-      "A linha de resultado final do produto parcial não foi encontrada ou está vazia."
+      "A linha de resultado final do produto parcial não foi encontrada ou está vazia.",
     );
     return [];
   }
@@ -3330,7 +3334,7 @@ function criarBloco2MultiplicadorVisual(expoenteAlvo) {
 async function animarResultadoMultiplicacaoParcial(
   container,
   valorDecimal,
-  base
+  base,
 ) {
   container.innerHTML = ""; // Limpa o container
 
@@ -3392,7 +3396,7 @@ async function animarResultadoMultiplicacaoParcial(
 
 async function mostrarBlocoDeSomaDasEtapas() {
   const container = document.getElementById(
-    "containerMultiplicacaoSomaParcial"
+    "containerMultiplicacaoSomaParcial",
   );
   container.innerHTML = "";
 
@@ -3400,7 +3404,7 @@ async function mostrarBlocoDeSomaDasEtapas() {
 
   linhas.forEach((linha) => {
     const resultadoParcial = linha.querySelector(
-      ".resultado-parcial-container"
+      ".resultado-parcial-container",
     );
     if (!resultadoParcial) return;
 
@@ -3445,7 +3449,7 @@ async function mostrarBlocoDeSomaDasEtapas() {
 
 async function mostrarEtapa2MultiplicacaoComoCloneVisual() {
   const containerOriginal = document.getElementById(
-    "containerMultiplicacaoVisual"
+    "containerMultiplicacaoVisual",
   );
   if (!containerOriginal) {
     console.warn("❌ containerMultiplicacaoVisual não encontrado.");
@@ -3460,7 +3464,7 @@ async function mostrarEtapa2MultiplicacaoComoCloneVisual() {
   containerClonado.style.marginBottom = "20px";
 
   const containerSoma = document.getElementById(
-    "containerMultiplicacaoSomaParcial"
+    "containerMultiplicacaoSomaParcial",
   );
   if (!containerSoma) {
     console.warn("❌ containerMultiplicacaoSomaParcial não encontrado.");
@@ -3472,7 +3476,7 @@ async function mostrarEtapa2MultiplicacaoComoCloneVisual() {
 
 async function animarSomaParcialPorColuna() {
   const containerSoma = document.getElementById(
-    "containerMultiplicacaoSomaParcial"
+    "containerMultiplicacaoSomaParcial",
   );
   if (!containerSoma) {
     console.warn("❌ containerMultiplicacaoSomaParcial não encontrado.");
@@ -3481,7 +3485,7 @@ async function animarSomaParcialPorColuna() {
 
   // 🔥 Remove visual anterior
   const cloneVisual = containerSoma.querySelector(
-    ":scope > div:not(.linha-resultado-parcial)"
+    ":scope > div:not(.linha-resultado-parcial)",
   );
   if (cloneVisual) cloneVisual.remove();
 
@@ -3540,7 +3544,7 @@ async function animarSomaParcialPorColuna() {
         });
       } else {
         const aviso = coluna.querySelector(
-          ".aviso-bolinhas, .quantidade-texto"
+          ".aviso-bolinhas, .quantidade-texto",
         );
         if (aviso) {
           const texto = aviso.textContent.trim();
@@ -3561,7 +3565,7 @@ async function animarSomaParcialPorColuna() {
 
     //  Coleta colunas acima na mesma posição
     const colunasAcima = Array.from(linhas).map(
-      (linha) => linha.querySelectorAll(".column")[i]
+      (linha) => linha.querySelectorAll(".column")[i],
     );
 
     //  Piscar todas as colunas (acima + final)
@@ -3677,7 +3681,7 @@ async function animarVaiUmInterativo(bloco) {
         const novaPotencia = bloco.columns[0].power + 1;
         const novaColunaEl = bloco.createColumn(
           bloco.formatLabel(novaPotencia),
-          novaPotencia
+          novaPotencia,
         );
         bloco.abacusContainer.prepend(novaColunaEl);
         const novaColunaObj = { column: novaColunaEl, power: novaPotencia };
@@ -3699,13 +3703,13 @@ async function animarVaiUmInterativo(bloco) {
 
       //  NOVO: PISCAR E MUDAR DE COR AS BOLINHAS QUE IRÃO "EXPLODIR"
       const bolinhasNaColunaAtual = Array.from(
-        colunaAtual.querySelectorAll(".ball")
+        colunaAtual.querySelectorAll(".ball"),
       );
       // Seleciona as primeiras 'base' bolinhas para piscar
       const bolinhasParaExplodir = bolinhasNaColunaAtual.slice(0, base);
 
       bolinhasParaExplodir.forEach((b) =>
-        b.classList.add("bolinha-vai-um-piscar")
+        b.classList.add("bolinha-vai-um-piscar"),
       );
 
       await esperar(800); // Espera um pouco para o piscar antes da animação
@@ -3754,7 +3758,7 @@ async function animarVaiUmInterativo(bloco) {
         colunaAtual,
         valores[i],
         bloco,
-        bloco.columns[i].power
+        bloco.columns[i].power,
       );
 
       await esperar(800);
@@ -3772,7 +3776,7 @@ async function animarVaiUmInterativo(bloco) {
         colunaEsquerda,
         valores[i - 1],
         bloco,
-        bloco.columns[i - 1].power
+        bloco.columns[i - 1].power,
       );
 
       const contadorDestino =
@@ -3799,7 +3803,7 @@ async function animarVaiUmInterativo(bloco) {
         colunasElements[index],
         valor,
         bloco,
-        bloco.columns[index].power
+        bloco.columns[index].power,
       );
     }
   });
@@ -3823,7 +3827,7 @@ function atualizarColunaComBolinhasOuContador(
   coluna,
   quantidade,
   bloco,
-  power
+  power,
 ) {
   // Defina o número máximo de bolinhas que você quer desenhar.
   const LIMITE_VISUAL = 15;
